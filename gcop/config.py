@@ -122,7 +122,7 @@ class GcopConfig(metaclass=Singleton):
 
     @property
     def model_config(self) -> ModelConfig:
-        return self.model
+        pass
 
 
 def get_config() -> GcopConfig:

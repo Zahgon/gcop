@@ -34,20 +34,7 @@ class Logger(logging.Logger, metaclass=Singleton):
 
     def _setup_file_handler(self) -> None:
         """Set up rotating file handler with formatting."""
-        log_dir = Path(get_default_storage_path("gcop", "logs"))
-        log_file = log_dir / f"{datetime.datetime.now().strftime('%Y%m%d')}.log"
-
-        handler = TimedRotatingFileHandler(
-            filename=log_file, when="midnight", interval=1, encoding="utf-8"
-        )
-        handler.setLevel(logging.DEBUG)
-
-        formatter = logging.Formatter(
-            "%(asctime)s | %(levelname)s | %(name)s:%(funcName)s:%(lineno)d - %(message)s",  # noqa
-            "%Y-%m-%d %H:%M:%S",
-        )
-        handler.setFormatter(formatter)
-        self.addHandler(handler)
+        pass
 
     def color_info(
         self, message: str, color: Color = Color.DEFAULT, *args, **kwargs
@@ -75,15 +62,7 @@ def handle_exception(exc_type, exc_value, exc_tb) -> None:
         exc_value: Exception value
         exc_tb: Exception traceback
     """
-    if issubclass(exc_type, KeyboardInterrupt):
-        sys.__excepthook__(exc_type, exc_value, exc_tb)
-        return
-
-    logger.error(
-        "Uncaught exception:\n%s",
-        "".join(traceback.format_exception(exc_type, exc_value, exc_tb)),
-    )
-    sys.__excepthook__(exc_type, exc_value, exc_tb)
+    pass
 
 
 logger = Logger()
